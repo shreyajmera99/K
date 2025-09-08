@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Krishi 💌</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    padding: 15px;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
+
+  h1 {
+    color: #d6336c;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+  }
+
+  p {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .yes {
+    background: #d6336c;
+    color: white;
+    font-weight: bold;
+  }
+  .yes:hover { background: #b02a54; }
+
+  .no {
+    background: #f1f1f1;
+    color: #444;
+  }
+  .no:hover { background: #ddd; }
+
+  #choiceCard, #finalCard {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+  }
+  #choiceCard.active, #finalCard.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .hearts {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+  }
+  @keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    p { font-size: 0.95rem; }
+    button { font-size: 0.9rem; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Apology Card -->
+<div class="card" id="sorryCard">
+  <h1>Dear Krishi 💕</h1>
+  <p id="sorryText">I messed up and I’m truly sorry…  
+  I promise to be better, more caring, and full of love.  
+  Will you forgive me? 💖</p>
+  <div class="btns">
+    <button class="yes" onclick="acceptSorry()">Forgive Me 💖</button>
+    <button class="no" onclick="notYet()">Not Yet 😔</button>
+  </div>
+</div>
+
+<!-- Choice Card -->
+<div class="card" id="choiceCard">
+  <h1>Yay! 🎉</h1>
+  <p>Since you forgave me…  
+  What would you like to do together, Krishi? 🥰</p>
+  <div class="btns">
+    <button class="yes" onclick="finalChoice('Lunch')">🍝 Lunch</button>
+    <button class="yes" onclick="finalChoice('Movie')">🎬 Movie</button>
+    <button class="yes" onclick="finalChoice('Coffee')">☕ Coffee</button>
+  </div>
+</div>
+
+<!-- Final Card -->
+<div class="card" id="finalCard">
+  <h1>💖 Woohoo 💖</h1>
+  <p id="finalText"></p>
+</div>
+
+<!-- Song -->
+<audio id="song" src="samjhawan.mp3"></audio>
+
+<script>
+function acceptSorry() {
+  document.getElementById("sorryCard").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("sorryCard").style.display = "none";
+    document.getElementById("choiceCard").classList.add("active");
+
+    // play song 🎶
+    const song = document.getElementById("song");
+    song.play().catch(err => console.log("Autoplay blocked:", err));
+  }, 500);
+}
+
+function notYet() {
+  document.getElementById("sorryText").innerHTML =
+    "I’m really really sorry, Krishi 😢<br>But no matter what… I Love You 💖<br>Will you please forgive me?";
+}
+
+function finalChoice(option) {
+  document.getElementById("choiceCard").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("choiceCard").style.display = "none";
+    document.getElementById("finalCard").classList.add("active");
+    document.getElementById("finalText").innerHTML =
+      "I can’t wait to go on a " + option + " date with you, Krishi! 🌹✨";
+  }, 500);
+}
+
+// floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "hearts";
+  heart.textContent = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 700);
+</script>
+</body>
+</html>
